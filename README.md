@@ -7,7 +7,7 @@
 #### 我每天在 Obsidian 里用的几个 Agent Skill，整理好放在这里了
 
 [![License](https://img.shields.io/badge/License-MIT-3B82F6?style=for-the-badge)](./LICENSE)
-[![Skills](https://img.shields.io/badge/Skills-4-10B981?style=for-the-badge)](#-skills)
+[![Skills](https://img.shields.io/badge/Skills-5-10B981?style=for-the-badge)](#-skills)
 [![Agent Skills](https://img.shields.io/badge/Agent_Skills-Open_Standard-8B5CF6?style=for-the-badge)](https://agentskills.io)
 
 ![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97706?style=flat-square)
@@ -38,6 +38,7 @@
 | 📚 [**ak-domain-learner（学习任何知识）**](#ak-domain-learner) | 让 AI 当你的私人陪练，从零学一个陌生领域，每章答对题才往下走 | 不需要 | [文章](https://kk2beace.com/blog/claude-code-10x-learning-method/) |
 | 📅 [**ak-weekly-review（每周复盘）**](#ak-weekly-review) | 每周回看日记，分七步和自己认真对一次话，找出藏在日常里的暗线 | 不需要，有更好 | [文章](https://kk2beace.com/blog/ai-life-logging-system/) |
 | 🖼️ [**ak-image-organize（图片整理）**](#ak-image-organize) | 把 `Pasted image` 这类没名字的图，按内容改成认得出的名字，链接一个不断 | 必须 | [文章](https://kk2beace.com/blog/gemini-cli-skills-obsidian-image-organize/) |
+| 🌳 [**ak-tree-notes（大纲笔记）**](#ak-tree-notes) | 把万字长文、论文、播客逐字稿和长视频，整理成「树干 → 树枝 → 树叶」三层知识树 | 不需要 | [文章](https://kk2beace.com/blog/google-ai-pro-chrome-skills/) |
 
 ---
 
@@ -71,6 +72,10 @@ npx skills add 0xAiKang/ak-skills --skill ak-sprout -g
 
 你用的工具不支持 Skill 也没关系：把对应的 `SKILL.md` 全文贴进对话，让 Agent 照着做，大部分情况效果一样。图片整理例外，它要用到 `scripts/` 里的脚本，这个办法不适用。
 
+**在 Gemini in Chrome 里导入**
+
+下载对应的 Skill 文件夹，在 Chrome 地址栏打开 `chrome://skills`，点击 `Create` → `Upload file`，直接上传整个文件夹（会自动包含 `references/` 下的模板和整理策略）。
+
 ---
 
 ## ⚙️ 第一次用
@@ -92,7 +97,7 @@ npx skills add 0xAiKang/ak-skills --skill ak-sprout -g
 
 因为用 `npx skills update` 更新的时候，Skill 的文件夹会被整个替换，放在里面的配置会跟着丢。
 
-每个 Skill 有哪些配置项，看 `SKILL.md` 里「读配置」那一节。学习任何知识不需要配置。
+每个 Skill 有哪些配置项，看 `SKILL.md` 里「读配置」那一节。学习任何知识和大纲笔记不需要配置。
 
 ---
 
@@ -285,6 +290,51 @@ weekly review
 **需要 Obsidian 吗**：必须。脚本要在 Obsidian 桌面端里，通过 Obsidian CLI（`obsidian` 命令）运行。
 
 → [SKILL.md](./skills/ak-image-organize/SKILL.md) · [相关文章](https://kk2beace.com/blog/gemini-cli-skills-obsidian-image-organize/)
+
+</td></tr>
+</table>
+
+<a id="ak-tree-notes"></a>
+
+<table>
+<tr><td>
+
+### 🌳 ak-tree-notes（大纲笔记）
+
+> *「语言文字是线性的，但背后的知识是树状结构的。」*
+
+遇到万字长文、两小时的播客逐字稿，或者几十分钟的英文长视频，从头看到尾太耗时间。如果直接让 AI「帮我总结一下」，出来的往往是干巴巴的四五条概括，真正有价值的案例、数据和原话全丢了。
+
+这个 Skill 专门把线性内容整理成三层「知识树」，直接输出在对话里：
+
+- **L1 树干（核心命题）**：一两句明确的话，说清这篇内容在回答什么问题、给出了什么结论
+- **L2 树枝（论证框架）**：按逻辑关系重组出几条主线，不按时间线记流水账
+- **L3 树叶（事实与原话）**：保留支撑观点的具体案例、数据、边界和值得留下的作者原话
+
+**四条规矩**
+
+- **先判断体裁再拆**：论述长文、播客逐字稿、人物对谈、实操教程各走各的整理策略；遇到口语逐字稿，会把分散在不同时间段的同一议题归拢到一起
+- **禁止虎头蛇尾**：通读全文再动笔，后半篇的反转、局限和结论必须和前半篇保持同等详细程度
+- **忠实原文，不擅自补充**：原文没展开论证或转录残缺的地方直接标出来，不替作者强行把逻辑圆上
+- **只输出笔记本身**：顶部带知识树导航（以及可选的关键概念速查），不加寒暄，不附行动建议
+
+**实测效果**
+
+我把它装进 Gemini in Chrome 侧边栏试过三类内容：34 分钟的无字幕英文 YouTube 视频、4 个半小时的播客访谈，以及将近 4 万字的年度演讲全文。十几秒到半分钟就能拆出完整的知识树，跨时间段的话题会自动归拢，视频场景还能带上跳转时间戳。先花一两分钟看清框架，再挑感兴趣的部分精读原文，省了大量时间。
+
+**不适合**：几百字短文本的一句话摘要；手上没有资料、想从零系统学一个陌生领域；全文润色改写或逐字翻译。
+
+**怎么触发**
+
+```
+帮我把这篇万字长文整理成大纲笔记
+这段播客逐字稿太长了，按知识树提炼一下结构
+/ak-tree-notes（在 Gemini in Chrome 侧边栏里）
+```
+
+**需要 Obsidian 吗**：不需要。纯文本直接输出在对话中，无需配置文件，Claude Code、Codex、Gemini in Chrome 等支持 Skill 的工具都能用。
+
+→ [SKILL.md](./skills/ak-tree-notes/SKILL.md) · [相关文章](https://kk2beace.com/blog/google-ai-pro-chrome-skills/)
 
 </td></tr>
 </table>
